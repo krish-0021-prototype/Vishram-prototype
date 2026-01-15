@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "living-room-1",
+      "description": "A bright and airy living room.",
+      "imageUrl": "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxsaXZpbmclMjByb29tfGVufDB8fHx8MTc2ODQ4MjAyNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "living room"
+    },
+    {
+      "id": "bedroom-1",
+      "description": "A simple and clean bedroom.",
+      "imageUrl": "https://images.unsplash.com/photo-1612797773147-11dbd6e864bd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzaW1wbGUlMjBiZWRyb29tfGVufDB8fHx8MTc2ODM5NjE4OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "simple bedroom"
+    },
+    {
+      "id": "house-exterior-1",
+      "description": "A welcoming house exterior.",
+      "imageUrl": "https://images.unsplash.com/photo-1568605114967-8130f3a36994?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxob3VzZSUyMGV4dGVyaW9yfGVufDB8fHx8MTc2ODQ2MDIzMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "house exterior"
+    },
+    {
+      "id": "hall-1",
+      "description": "A spacious hall for guests.",
+      "imageUrl": "https://images.unsplash.com/photo-1740999541655-22d2a882df84?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzcGFjaW91cyUyMGhhbGx8ZW58MHx8fHwxNzY4NDkwODcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "spacious hall"
+    },
+    {
+      "id": "apartment-exterior-1",
+      "description": "A modern apartment building.",
+      "imageUrl": "https://images.unsplash.com/photo-1612637968894-660373e23b03?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhcGFydG1lbnQlMjBidWlsZGluZ3xlbnwwfHx8fDE3Njg0NDYzOTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "apartment building"
+    },
+    {
+      "id": "simple-room-1",
+      "description": "A basic room with essentials.",
+      "imageUrl": "https://images.unsplash.com/photo-1631117127948-1967f5e724cb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c2ltcGxlJTIwcm9vbXxlbnwwfHx8fDE3Njg0NjA1OTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "simple room"
+    },
+    {
+      "id": "prayer-hall-1",
+      "description": "A serene hall suitable for resting.",
+      "imageUrl": "https://images.unsplash.com/photo-1712797980891-64891f1d36ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwcmF5ZXIlMjBoYWxsfGVufDB8fHx8MTc2ODQ0ODkzM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "prayer hall"
+    },
+    {
+      "id": "living-room-2",
+      "description": "A cozy living room space.",
+      "imageUrl": "https://images.unsplash.com/photo-1669486681422-3e6ac8f4353b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjb3p5JTIwbGl2aW5nfGVufDB8fHx8MTc2ODQxMTE0OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cozy living"
+    },
+    {
+      "id": "bedroom-2",
+      "description": "A comfortable bedroom for a night's rest.",
+      "imageUrl": "https://images.unsplash.com/photo-1606796913629-e870d68d4535?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjb21mb3J0YWJsZSUyMGJlZHJvb218ZW58MHx8fHwxNzY4NDkwODczfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "comfortable bedroom"
+    },
+    {
+      "id": "house-exterior-2",
+      "description": "A traditional home.",
+      "imageUrl": "https://images.unsplash.com/photo-1580995530287-a9581fef84f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx0cmFkaXRpb25hbCUyMGhvbWV8ZW58MHx8fHwxNzY4NDkwODcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "traditional home"
+    },
+    {
+      "id": "hall-2",
+      "description": "An open hall area for groups.",
+      "imageUrl": "https://images.unsplash.com/photo-1653052426343-2ecd2a9a06d5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxvcGVuJTIwaGFsbHxlbnwwfHx8fDE3Njg0OTA4NzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "open hall"
+    },
+    {
+      "id": "simple-room-2",
+      "description": "A clean space with a mat.",
+      "imageUrl": "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjbGVhbiUyMHJvb218ZW58MHx8fHwxNzY4MzY5MjM1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "clean room"
+    }
+  ]
 }
