@@ -64,6 +64,9 @@ export function SearchBar() {
           </PopoverTrigger>
           <PopoverContent className="w-auto p-0" align="center">
             <Calendar
+              captionLayout="dropdown-buttons"
+              fromYear={new Date().getFullYear()}
+              toYear={new Date().getFullYear() + 5}
               mode="single"
               selected={date}
               onSelect={setDate}
