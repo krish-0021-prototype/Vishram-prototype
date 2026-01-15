@@ -1,7 +1,6 @@
 'use client';
 import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { SearchBar } from '@/components/search-bar';
 import { ListingCard } from '@/components/listing-card';
 import { listings } from '@/lib/data';
 import type { Listing } from '@/lib/types';
@@ -42,13 +41,9 @@ function SearchResults() {
 
   return (
     <div className="container px-4 md:px-6 py-8">
-      <div className="mb-8">
-        <SearchBar />
-      </div>
-
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold font-headline">
-          {location ? `Stays in ${location}` : 'All Stays'} ({filteredListings.length} found)
+          {location ? `Stays in ${location}` : 'All Stays'}
         </h1>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -63,14 +58,15 @@ function SearchResults() {
             <DropdownMenuRadioGroup value={sortOption} onValueChange={setSortOption}>
               <DropdownMenuRadioItem value="rating">Best rating</DropdownMenuRadioItem>
               <DropdownMenuRadioItem value="price_asc">Price: low to high</DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="price_desc">Price: high to low</DropdownMenuRadioİtem>
+              <DropdownMenuRadioItem value="price_desc">Price: high to low</DropdownMenuRadioItem>
             </DropdownMenuRadioGroup>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
+      <p className="text-muted-foreground mb-8">{filteredListings.length} stays found</p>
 
       {filteredListings.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-8">
           {filteredListings.map((listing: Listing) => (
             <ListingCard key={listing.id} listing={listing} />
           ))}

@@ -11,6 +11,7 @@ import {
   Moon,
   Sun,
   LayoutDashboard,
+  Globe,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -31,6 +32,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { Logo } from './ui/logo';
 import { usePathname } from 'next/navigation';
+import { SearchBar } from './search-bar';
 
 // This is a mock user. In a real app, you'd get this from your auth context.
 const user = null; // or { name: "Ravi Kumar", role: "homeowner", avatarUrl: "https://github.com/shadcn.png" }
@@ -42,63 +44,40 @@ const navLinks = [
 
 export function Header() {
   const pathname = usePathname();
+  const isHomePage = pathname === '/';
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center">
-        <div className="mr-auto flex items-center gap-4">
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="outline" size="icon" className="md:hidden">
-                <Menu className="h-5 w-5" />
-                <span className="sr-only">Toggle Menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="w-[300px]">
-              <nav className="flex flex-col gap-4 mt-8">
-                {navLinks.map(({ href, label, icon: Icon }) => (
-                  <SheetClose asChild key={href}>
-                    <Link
-                      href={href}
-                      className="flex items-center gap-2 text-lg font-semibold text-foreground hover:text-primary"
-                    >
-                      <Icon className="h-5 w-5" />
-                      {label}
-                    </Link>
-                  </SheetClose>
-                ))}
-              </nav>
-            </SheetContent>
-          </Sheet>
+      <div className="container flex h-20 items-center">
+        <div className="mr-auto hidden md:flex">
           <Link href="/" className="flex items-center gap-2">
             <Logo />
           </Link>
         </div>
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
-          {navLinks.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              className={`transition-colors hover:text-primary ${
-                pathname?.startsWith(href)
-                  ? 'text-primary font-semibold'
-                  : 'text-muted-foreground'
-              }`}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
+
+        {isHomePage ? null : <div className="w-full max-w-2xl mx-auto"><SearchBar /></div>}
+
         <div className="ml-auto flex items-center gap-2">
+            <div className="hidden md:flex items-center gap-2">
+              <Button variant="ghost" asChild>
+                <Link href="/dashboard/listings">
+                  Become a host
+                </Link>
+              </Button>
+              <Button variant="ghost" size="icon" asChild>
+                <Link href="#">
+                  <Globe className="h-5 w-5" />
+                </Link>
+              </Button>
+            </div>
           {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button
-                  variant="secondary"
-                  size="icon"
-                  className="rounded-full"
+                 <Button
+                  variant="outline"
+                  className="rounded-full flex items-center gap-2 pl-1 pr-3"
                 >
-                  <Avatar>
+                  <Avatar className="h-8 w-8">
                     <AvatarImage src={user.avatarUrl} alt={user.name} />
                     <AvatarFallback>
                       {user.name
@@ -107,10 +86,11 @@ export function Header() {
                         .join('')}
                     </AvatarFallback>
                   </Avatar>
+                   <Menu className="h-5 w-5 text-muted-foreground" />
                   <span className="sr-only">Toggle user menu</span>
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
+              <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuLabel>My Account</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 {user.role === 'homeowner' && (
@@ -128,23 +108,42 @@ export function Header() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <div className="hidden md:flex items-center gap-2">
-              <Button variant="ghost" asChild>
-                <Link href="/login">
-                  <LogIn className="mr-2 h-4 w-4" />
-                  Log In
-                </Link>
-              </Button>
-              <Button asChild>
-                <Link href="/signup">
-                  <UserPlus className="mr-2 h-4 w-4" />
-                  Sign Up
-                </Link>
-              </Button>
-            </div>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="outline"
+                  className="rounded-full flex items-center gap-2 pl-1 pr-3"
+                >
+                   <Menu className="h-5 w-5 text-muted-foreground" />
+                  <Avatar className="h-8 w-8 bg-muted text-muted-foreground">
+                    <UserPlus />
+                  </Avatar>
+                  <span className="sr-only">Toggle user menu</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                 <DropdownMenuItem asChild>
+                    <Link href="/signup">
+                      <span className="font-semibold">Sign up</span>
+                    </Link>
+                  </DropdownMenuItem>
+                 <DropdownMenuItem asChild>
+                    <Link href="/login">
+                      <span>Log in</span>
+                    </Link>
+                  </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                    <Link href="/dashboard/listings">
+                      <span>Become a host</span>
+                    </Link>
+                  </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           )}
         </div>
       </div>
+       {isHomePage && <div className="container pb-4"><SearchBar /></div>}
     </header>
   );
 }
