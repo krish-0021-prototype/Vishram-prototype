@@ -11,9 +11,9 @@ import { Button } from '@/components/ui/button';
 import { SearchBar } from '@/components/search-bar';
 import { ListingCard } from '@/components/listing-card';
 import { listings } from '@/lib/data';
-import { Home, Search, BedDouble } from 'lucide-react';
+import { Home as HomeIcon, Search, BedDouble } from 'lucide-react';
 
-export default function Home() {
+export default function HomePage() {
   const featuredListings = listings.slice(0, 4);
 
   return (
@@ -77,7 +77,7 @@ export default function Home() {
             <Card className="text-center">
               <CardHeader>
                 <div className="mx-auto bg-primary/10 text-primary p-3 rounded-full w-fit">
-                  <Home className="h-8 w-8" />
+                  <HomeIcon className="h-8 w-8" />
                 </div>
                 <CardTitle className="font-headline mt-4">Rest Easy</CardTitle>
               </CardHeader>
