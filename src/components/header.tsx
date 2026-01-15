@@ -1,7 +1,7 @@
-
 'use client';
 
 import Link from 'next/link';
+import * as React from 'react';
 import {
   Menu,
   Home,
@@ -33,6 +33,7 @@ import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { Logo } from './ui/logo';
 import { usePathname } from 'next/navigation';
 import { SearchBar } from './search-bar';
+import { cn } from '@/lib/utils';
 
 // This is a mock user. In a real app, you'd get this from your auth context.
 const user = null; // or { name: "Ravi Kumar", role: "homeowner", avatarUrl: "https://github.com/shadcn.png" }
@@ -45,35 +46,57 @@ const navLinks = [
 export function Header() {
   const pathname = usePathname();
   const isHomePage = pathname === '/';
+  const [isScrolled, setIsScrolled] = React.useState(false);
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 0);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-20 items-center">
+    <header
+      className={cn(
+        'sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 transition-all duration-300',
+        isHomePage && !isScrolled ? 'border-transparent' : 'border-border'
+      )}
+    >
+      <div className={cn('container flex items-center transition-all duration-300', isHomePage && !isScrolled ? 'h-24' : 'h-20')}>
         <div className="mr-auto hidden md:flex">
           <Link href="/" className="flex items-center gap-2">
             <Logo />
           </Link>
         </div>
 
-        {isHomePage ? null : <div className="w-full max-w-2xl mx-auto"><SearchBar /></div>}
+        {isHomePage ? (
+          <div className={cn('absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-all duration-300 w-full max-w-2xl', isScrolled ? 'opacity-100 visible' : 'opacity-0 invisible' )}>
+            <SearchBar />
+          </div>
+        ) : (
+          <div className="w-full max-w-2xl mx-auto">
+            <SearchBar />
+          </div>
+        )}
 
         <div className="ml-auto flex items-center gap-2">
-            <div className="hidden md:flex items-center gap-2">
-              <Button variant="ghost" asChild>
-                <Link href="/dashboard/listings">
-                  Become a host
-                </Link>
-              </Button>
-              <Button variant="ghost" size="icon" asChild>
-                <Link href="#">
-                  <Globe className="h-5 w-5" />
-                </Link>
-              </Button>
-            </div>
+          <div className="hidden md:flex items-center gap-2">
+            <Button variant="ghost" asChild>
+              <Link href="/dashboard/listings">Become a host</Link>
+            </Button>
+            <Button variant="ghost" size="icon" asChild>
+              <Link href="#">
+                <Globe className="h-5 w-5" />
+              </Link>
+            </Button>
+          </div>
           {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                 <Button
+                <Button
                   variant="outline"
                   className="rounded-full flex items-center gap-2 pl-1 pr-3"
                 >
@@ -86,7 +109,7 @@ export function Header() {
                         .join('')}
                     </AvatarFallback>
                   </Avatar>
-                   <Menu className="h-5 w-5 text-muted-foreground" />
+                  <Menu className="h-5 w-5 text-muted-foreground" />
                   <span className="sr-only">Toggle user menu</span>
                 </Button>
               </DropdownMenuTrigger>
@@ -114,7 +137,7 @@ export function Header() {
                   variant="outline"
                   className="rounded-full flex items-center gap-2 pl-1 pr-3"
                 >
-                   <Menu className="h-5 w-5 text-muted-foreground" />
+                  <Menu className="h-5 w-5 text-muted-foreground" />
                   <Avatar className="h-8 w-8 bg-muted text-muted-foreground">
                     <UserPlus />
                   </Avatar>
@@ -122,28 +145,32 @@ export function Header() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
-                 <DropdownMenuItem asChild>
-                    <Link href="/signup">
-                      <span className="font-semibold">Sign up</span>
-                    </Link>
-                  </DropdownMenuItem>
-                 <DropdownMenuItem asChild>
-                    <Link href="/login">
-                      <span>Log in</span>
-                    </Link>
-                  </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/signup">
+                    <span className="font-semibold">Sign up</span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/login">
+                    <span>Log in</span>
+                  </Link>
+                </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
-                    <Link href="/dashboard/listings">
-                      <span>Become a host</span>
-                    </Link>
-                  </DropdownMenuItem>
+                  <Link href="/dashboard/listings">
+                    <span>Become a host</span>
+                  </Link>
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           )}
         </div>
       </div>
-       {isHomePage && <div className="container pb-4"><SearchBar /></div>}
+      {isHomePage && (
+         <div className={cn("container transition-all duration-300 ease-in-out", !isScrolled ? 'pb-4 h-auto opacity-100' : 'h-0 opacity-0 invisible')}>
+            <SearchBar />
+        </div>
+      )}
     </header>
   );
 }
